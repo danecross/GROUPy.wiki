@@ -1,6 +1,9 @@
-Welcome to the GROUPy wiki!
+Welcome to the GROUPy (**G**etting **R**OCKSTAR **O**utput **U**sing **Py**thon) wiki!
 
-This is a library which attempts to make it easier to harvest and use data from the ROCKSTAR outputs
+This is a library which attempts to make it easier to harvest and use data from the ROCKSTAR outputs. Current functionality:
+
+- Given all of the halo outfiles, creates an easy-to-keep-track-of halo object that has the position, velocity, mass, etc. evolutions
+- Finds the most bound particle in each halo
 
 ### Prerequisites
 - Numpy

@@ -15,9 +15,9 @@ This is a library which attempts to make it easier to harvest and use data from 
 - add `path/to/SIDM_GC_formation/lib` to your `$PYTHONPATH` if you are going to use the lib functions
 
 ### Documentation
-- [Documentation on the Halo Class]()
-- [Documentation on the Particle Class]()
-- [Documentation of the Harvest Library]()
+- [Documentation on the Halo Class](https://github.com/danecross/GROUPy/wiki/Halo-Documentation)
+- [Documentation on the Particle Class](https://github.com/danecross/GROUPy/wiki/Particle-Documentation)
+- [Documentation of the Harvest Library](coming soon)
 - [Documentation of the Energies Library](coming soon)
 
 ### Examples of Use Cases for These Libraries

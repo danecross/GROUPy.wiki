@@ -12,7 +12,7 @@ This is a library which attempts to make it easier to harvest and use data from 
 
 ### How to "Install"
 
-- be sure to add `path/to/SIDM_GC_formation/lib` to your `$PYTHONPATH` if you are going to use the lib functions
+- add `path/to/SIDM_GC_formation/lib` to your `$PYTHONPATH` if you are going to use the lib functions
 
 ### Documentation
 - [Documentation on the Halo Class]()

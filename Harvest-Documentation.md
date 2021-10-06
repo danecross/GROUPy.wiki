@@ -1,6 +1,6 @@
 This has a few functions which harvest the data from ROCKSTAR outputs into useable formats
 
-## `get_populated_halos(particle_paths, rs_path, timestep=0, num_timesteps=1)`
+### `get_populated_halos(particle_paths, rs_path, timestep=0, num_timesteps=1)`
 
 creates a list of halos for all entries in ROCKSTAR halo outputs and gets the member particles from one time step. Meant to be used for tagging the most bound particle at a certain time step
 

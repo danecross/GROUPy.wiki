@@ -25,7 +25,7 @@ This is a class that saves the mass, radius, coordinate, and velocity evolution 
 
 initializes an empty Halo object. 
 
-### `Halo(first_id, files, file_start=0, verbose=False)`
+### `Halo(first_id, files, times_list, file_start=0, verbose=False)`
 
 Initializes a Halo object and populates the instance with information from ROCKSTAR outputs
 
@@ -38,7 +38,7 @@ Initializes a Halo object and populates the instance with information from ROCKS
 #### output: 
 fully initialized and populated `Halo` object with no particle functionality
 
-### `Halo(first_id, halo_files, particle_files, file_start=0, verbose=False)`
+### `Halo(first_id, halo_files, times_list, particle_files, file_start=0, verbose=False)`
 
 Initializes a Halo object and populates the instance with information from ROCKSTAR outputs
 

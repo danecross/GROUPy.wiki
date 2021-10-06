@@ -81,3 +81,31 @@ finds the most bound particle for a halo at a certain timestep
 
 #### output: 
 returns a `Particle` object which is the most bound particle in the Halo at that timestep. 
+
+### `populate_particle_list(timestep)`
+
+populates `particle_list` for a certain time step. **note: must have the particle file loaded into the `particle_files` list in the corresponding index
+
+#### arguments:
+- `timestep` (`int`): integer index of the `times_list` that you want loaded into the particle list.
+
+#### output:
+no return value, populates the `particle_list` in the appropriate time step
+
+### `__str__()`
+converts the object into a string (e.g. used if you `print(h)` for a halo `h`)
+
+#### arguments:
+none
+
+#### outputs: 
+returns a string what contains the haloID and the number of timesteps
+
+### `__eq__()`
+tests the equality of two halos
+
+#### arguments: 
+none
+
+#### outputs:
+true or false depending on if the haloIDs are the same and initialized

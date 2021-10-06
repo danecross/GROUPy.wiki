@@ -17,8 +17,8 @@ This is a library which attempts to make it easier to harvest and use data from 
 ### Documentation
 - [Documentation on the Halo Class](https://github.com/danecross/GROUPy/wiki/Halo-Documentation)
 - [Documentation on the Particle Class](https://github.com/danecross/GROUPy/wiki/Particle-Documentation)
-- [Documentation of the Harvest Library](coming soon)
-- [Documentation of the Energies Library](coming soon)
+- [Documentation of the Harvest Library](https://github.com/danecross/GROUPy/wiki/Harvest-Documentation)
+- [Documentation of the Energies Library](https://github.com/danecross/GROUPy/wiki/Energies-Documentation)
 
 ### Examples of Use Cases for These Libraries
 - [Running the Tests](coming soon) (these give a wide, well commented range of examples of how to use this library)

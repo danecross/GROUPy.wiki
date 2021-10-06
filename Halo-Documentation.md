@@ -3,6 +3,23 @@ This is a class that saves the mass, radius, coordinate, and velocity evolution 
 - Source Code: `/path_tracking/Halo.py` 
 - Examples: `/path_tracking/test.y`
 
+## Instance Variables
+(aka variables that each object has stored in it)
+
+- `halo_files` (`list` of `str`): list of the paths to the halo outputs of rockstar (the `out_*.list` files)
+- `particle_files` (`list` of `str`): list of the paths to the particle outputs of rockstar (the `*.particles` files)
+- `mbps` (`list` of `Particle`): list of the most bound particle (MBP) at each time step (starts empty, once you calculate the MBP at a time step, the list populates)
+- `particle_list` (`list` of `Particle`): list of the member particles of the halo. Populated when `populate_particle_list` is called on a time step
+- `ID` (`int`): the ID of the halo, assigned by the ID from the ROCKSTAR file at its tagging time
+- `ids` (`list` of `int`): list of all IDs assigned to the halo in each time step
+- `mass` (`list` of `float`): halo mass as a function of time, in units of Msun/h
+- `radius` (`list` of `float`): halo radius as a function of time, in units of kpc/h
+- `x`, `y`, `z` (`list` of `float`): halo position as a function of time
+- `vx`, `vy`, `vz` (`list` of `float`): halo velocity as a function of time
+- `times_list` (`list` of `float`): list of the a = 1/(1+z) time for each time step
+- `tag_idx` (`int`): index which corresponds to the tagging time in the `times_list`
+
+
 ## Constructors
 ### `Halo()`
 

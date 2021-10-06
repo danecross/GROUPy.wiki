@@ -32,6 +32,7 @@ Initializes a Halo object and populates the instance with information from ROCKS
 #### arguments: 
 - `first_id`: the id of the halo in the first rockstar file to be analyzed (`int`)
 - `files`:  time-ordered list of the `out_*.list` outputs from ROCKSTAR (`list`, `numpy.ndarray`)
+- `times_list`: list that maps indices to times in a = 1/(1+z)
 - `file_start` (optional): the index of the file in which the `first_id` halo is located. (`int`, `default=0`)
 - `verbose` (optional): set the verbosity of the output (`bool`, `default=False`)
 
@@ -45,6 +46,7 @@ Initializes a Halo object and populates the instance with information from ROCKS
 #### arguments: 
 - `first_id`: the id of the halo in the first rockstar file to be analyzed (`int`)
 - `halo_files`:  time-ordered list of the `out_*.list` outputs from ROCKSTAR (`list`, `numpy.ndarray`)
+- `times_list`: list that maps indices to times in a = 1/(1+z)
 - `particle_files`:  time-ordered list of the `*.particle` outputs from ROCKSTAR (`list`, `numpy.ndarray`)
 - `file_start` (optional): the index of the file in which the `first_id` halo is located. (`int`, `default=0`)
 - `verbose` (optional): set the verbosity of the output (`bool`, `default=False`)

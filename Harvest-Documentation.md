@@ -44,8 +44,16 @@ table of halo information ordered by ID with the following header:
 
 `ID DescID Mvir Rvir X Y Z VX VY VZ `
 
+### `get_particle_mass(rs_path)`
 
+gets the particle mass from the RS output
 
+**arguments:**
+- `rs_path` (`str`): path to the rockstar file. It can be any file as long as it has the `#Particle mass:` line in it
+
+**output**
+
+`float` mass extracted from the rockstar file
 
 
 

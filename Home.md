@@ -21,4 +21,4 @@ This is a library which attempts to make it easier to harvest and use data from 
 - [Documentation of the Energies Library](https://github.com/danecross/GROUPy/wiki/Energies-Documentation)
 
 ### Examples of Use Cases for These Libraries
-- [Running the Tests](coming soon) (these give a wide, well commented range of examples of how to use this library)
+- [Running the Tests](https://github.com/danecross/GROUPy/wiki/Running-the-Tests) (these give a wide, well commented range of examples of how to use this library)

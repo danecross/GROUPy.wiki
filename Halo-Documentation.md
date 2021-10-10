@@ -59,7 +59,7 @@ fully initialized and populated `Halo` object with particle functionality
 
 ## Public Functions
 
-### save(name="halo.py", full_save=True)
+### `save(name="halo.py", full_save=True)`
 
 saves the halo in a file for later use
 
@@ -70,7 +70,7 @@ saves the halo in a file for later use
 #### output:
 no return value, but will save the halo object in a numpy array as specified by the arguments
 
-### get_distances_from(x0, y0, z0)
+### `get_distances_from(x0, y0, z0)`
 
 gets the COM distances from a specific point throughout the evolution of the halo
 

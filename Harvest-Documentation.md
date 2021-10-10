@@ -55,8 +55,14 @@ gets the particle mass from the RS output
 
 `float` mass extracted from the rockstar file
 
+### `get_time(rs_path)`
 
+gets the cosmological time (a) associated with the file.
 
+#### arguments:
+- `rs_path` (`str`): path to the rockstar file. It can be any file as long as it has the `#a = ` line in it
 
+#### output
+`float` time a extracted from the rockstar file
 
 

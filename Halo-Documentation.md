@@ -59,16 +59,16 @@ fully initialized and populated `Halo` object with particle functionality
 
 ## Public Functions
 
-### `save(name="halo.py", full_save=True)`
+### `save(name="halo.npy", particle_dir="halo/")`
 
-saves the halo in a file for later use
+saves the halo and member particles in a directory for later use
 
 #### arguments: 
 - `name` (optional): the name of the output file (`str`, `default='halo.py'`)
-- `full_save` (optional): if `True`, will save all of the harvested data. If `False`, will only save the `id_list` (`bool`, `default=True`)
+- `particle_dir` (optional): the name of the directory all of the halo and particle information is stored in (`str`, `default=`halo/`)
 
 #### output:
-no return value, but will save the halo object in a numpy array as specified by the arguments
+no return value, but will save the halo object in the given directory. If the halo has no particle information stored, the halo will just be stored under the `name` parameter. If there is particle informatin in the halo, the halo itself will be stored under the name `particle_dir+name`, while each member particle will be stored under the name `particle_dir+"p_[particle_num].npy", where `[particle_num]` is the number of the particle. e.g. the first particle will have the name `'p_00001.npy'`.
 
 ### `get_distances_from(x0, y0, z0)`
 

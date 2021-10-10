@@ -41,19 +41,20 @@ fully initialized and populated `Halo` object with no particle functionality
 
 ### `Halo(first_id, halo_files, times_list, particle_files, file_start=0, verbose=False)`
 
-Initializes a Halo object and populates the instance with information from ROCKSTAR outputs
+Initializes a Halo object and populates the instance with information from both the ROCKSTAR halo outputs _and_ the ROCKSTAR particle outputs. 
 
 #### arguments: 
 - `first_id`: the id of the halo in the first rockstar file to be analyzed (`int`)
 - `halo_files`:  time-ordered list of the `out_*.list` outputs from ROCKSTAR (`list`, `numpy.ndarray`)
 - `times_list`: list that maps indices to times in a = 1/(1+z)
-- `particle_files`:  time-ordered list of the `*.particle` outputs from ROCKSTAR (`list`, `numpy.ndarray`)
+- `particle_files`:  time-ordered list of the `*.particle` file bases* from ROCKSTAR (`list`, `numpy.ndarray`)
 - `file_start` (optional): the index of the file in which the `first_id` halo is located. (`int`, `default=0`)
 - `verbose` (optional): set the verbosity of the output (`bool`, `default=False`)
 
+> ***NOTE ON THE .PARTICLE FILE BASES:**  in order to harvest the particle information properly, only input the base of the particle file names, not all of the files. e.g. if the particle files look like `path/to/halos_snapshot_0.hdf5.0.particles`, just input `path/to/halos_snapshot_0.hdf5`, and the code will add the `[num].particles` automatically.
+
 #### output: 
 fully initialized and populated `Halo` object with particle functionality
-
 
 
 ## Public Functions
@@ -109,6 +110,19 @@ populates `particle_list` for a certain time step. **note: must have the particl
 
 #### output:
 no return value, populates the `particle_list` in the appropriate time step
+
+### `populate_full_particles(particles_list)`
+
+populates `particle_list` for all time steps.
+
+#### arguments:
+- `particles_list` (`list` of `str`): time-ordered list of the `*.particle` file bases* from ROCKSTAR
+
+> ***NOTE ON THE .PARTICLE FILE BASES:**  in order to harvest the particle information properly, only input the base of the particle file names, not all of the files. e.g. if the particle files look like `path/to/halos_snapshot_0.hdf5.0.particles`, just input `path/to/halos_snapshot_0.hdf5`, and the code will add the `[num].particles` automatically.
+
+#### output:
+no return value, populates the `particle_list` in all of the time steps
+
 
 ### `__str__()`
 converts the object into a string (e.g. used if you `print(h)` for a halo `h`)

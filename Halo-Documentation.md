@@ -1,7 +1,6 @@
 This is a class that saves the mass, radius, coordinate, and velocity evolution of the halo output from ROCKSTAR. 
 
-- Source Code: `/path_tracking/Halo.py` 
-- Examples: `/path_tracking/test.y`
+- Source Code: `/lib/Halo.py` 
 
 ## Instance Variables
 (aka variables that each object has stored in it)
@@ -122,6 +121,25 @@ populates `particle_list` for all time steps.
 
 #### output:
 no return value, populates the `particle_list` in all of the time steps
+
+### `rank_particle_boundedness(timestep)`
+
+ranks particles based on their energy (KE+PE)
+
+#### arguments:
+- `timestep` (`int`): the index of the time step you want to calculate the ranking for
+
+#### output
+there is no return value for this function. The rankings are stored in each particle. For example:
+
+```
+# rank particles for the zeroth time step
+h.rank_particle_boundedness(0)
+
+rank = h.particle_list[4].bound_rank[0] # gets the 4th particle's bound rank at  time step 0
+print(rank)
+```
+this should print the boundedness ranking of the 4th particle in the particle list
 
 
 ### `__str__()`

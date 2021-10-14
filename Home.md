@@ -22,4 +22,6 @@ This is a library which attempts to make it easier to harvest and use data from 
 
 ### Examples of Use Cases for These Libraries
 - [Running the Tests](https://github.com/danecross/GROUPy/wiki/Running-the-Tests) (these give a wide, well commented range of examples of how to use this library)
+- [How to Get and Plot Data: No Particles](https://github.com/danecross/GROUPy/wiki/How-to-Get-and-Plot-Data:-No-Particles)
+- [How to Get and Plot Data with Particles](https://github.com/danecross/GROUPy/wiki/How-to-Get-and-Plot-Data-with-Particles)
 - [How to Get the Most Bound Particle](https://github.com/danecross/GROUPy/wiki/Example:-Getting-the-Most-Bound-Particle)

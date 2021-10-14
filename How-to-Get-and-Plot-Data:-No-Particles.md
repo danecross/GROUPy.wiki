@@ -54,7 +54,7 @@ plt.plot(h.times_list, h.radius)
 plt.show()
 ```
 
-If you want to save your halo to the disc so you can reload it later, take a look at the `exmamples/io` scripts!
+If you want to save your halo to the disc so you can reload it later, take a look at the `examples/io` scripts!
 
 
 

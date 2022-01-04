@@ -58,7 +58,7 @@ fully initialized and populated `Halo` object with particle functionality
 
 ## Public Functions
 
-### `save(name="halo.npy", particle_dir="halo/")`
+### `save(name="halo.npy", particle_dir=None)`
 
 saves the halo and member particles in a directory for later use
 
@@ -69,7 +69,7 @@ saves the halo and member particles in a directory for later use
 #### output:
 no return value, but will save the halo object in the given directory. If the halo has no particle information stored, the halo will just be stored under the `name` parameter. If there is particle informatin in the halo, the halo itself will be stored under the name `particle_dir+name`, while each member particle will be stored under the name `particle_dir+"p_[particle_num].npy", where `[particle_num]` is the number of the particle. e.g. the first particle will have the name `'p_00001.npy'`.
 
-### `load_halo(name, particle_directory= None)`
+### `load_halo(name, particle_directory=None)`
 
 loads a previously saved halo
 
@@ -80,7 +80,7 @@ loads a previously saved halo
 #### output: 
 returns an initialized `Halo` object. If the `particle_directory` is `None`, the halo will not have particles attached. If it is not `None`, the particles in the given directory will be loaded.
 
-### `get_distances_from(x0, y0, z0)`
+### `get_distances_from(x0=None, y0=None, z0=None)`
 
 gets the COM distances from a specific point throughout the evolution of the halo
 
@@ -92,7 +92,7 @@ gets the COM distances from a specific point throughout the evolution of the hal
 #### output:
 returns a `list` of distances from the position, with index 0 being the first snapshot the halo exists of and index -1 being the last snapshot the halo exists (no leading or trailing -1)
 
-### `get_distances_from(other)`
+### `get_distances_from(other=None)`
 
 gets the COM distances between two halos
 
@@ -111,22 +111,24 @@ finds the most bound particle for a halo at a certain timestep
 #### output: 
 returns a `Particle` object which is the most bound particle in the Halo at that timestep. 
 
-### `populate_particle_list(timestep)`
+### `populate_particle_list(particle_file, timestep=None)`
 
-populates `particle_list` for a certain time step. **note: must have the particle file loaded into the `particle_files` list in the corresponding index
+populates `particle_list` from a particle file. 
 
 #### arguments:
-- `timestep` (`int`): integer index of the `times_list` that you want loaded into the particle list.
+- `particle_file` (`str`): the path to the particle file
+- `timestep` (`int`, optional): integer index of the `times_list` that you want loaded into the particle list. If left as None, function will find the timestep based on rockstar output (takes extra time).
 
 #### output:
 no return value, populates the `particle_list` in the appropriate time step
 
-### `populate_full_particles(particles_list)`
+### `populate_full_particles(particles_list, find_all_files=True)`
 
 populates `particle_list` for all time steps.
 
 #### arguments:
 - `particles_list` (`list` of `str`): time-ordered list of the `*.particle` file bases* from ROCKSTAR
+- `find_all_files` (`bool`, optional): if True, will find the particle files using the rockstar output defaults. `particles_list` must follow the note below
 
 > ***NOTE ON THE .PARTICLE FILE BASES:**  in order to harvest the particle information properly, only input the base of the particle file names, not all of the files. e.g. if the particle files look like `path/to/halos_snapshot_0.hdf5.0.particles`, just input `path/to/halos_snapshot_0.hdf5`, and the code will add the `[num].particles` automatically.
 

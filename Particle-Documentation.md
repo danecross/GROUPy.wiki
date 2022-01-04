@@ -11,6 +11,7 @@ This is a class that keeps track of a particle's position and velocity along tim
 - `vx`, `vy`, `vz` (`list` of `float`): particle velocities at each timestep in kpc/s
 - `energy` (`list` of `float`): the energy of the particle at each timestep in units of Msun * (kpc)^2/s^2. *
 - `bound_rank` (`list` of `int`): ranking of the boundedness of the particle wrt the other particles in the halo. *
+- `member_of` (`list` of `int`): list of the halo id of the parent halo
 
 \* neither the energy nor the ranking is immediately calculated. Energy defaults to `-np.inf` and boundedness defaults to `-1`. To calculate the energy and boundedness of the particle run `get_energy` (documentation below) and `rank_particle_boundedness` (documentation in the Halo class).
 
@@ -48,7 +49,7 @@ gets the energy of a particle at a certain timestep
 - `particle_field` (`list` of `Particle`): list of particles which are contained in the halo 
 - `halo_v` (`tuple`): 3-velocity of the halo
 
-### `insert_at_timestep(x, y, z, vx, vy, vz, timestep)`
+### `insert_at_timestep(x, y, z, vx, vy, vz, timestep, parent_halo=-1)`
 
 inserts position and velocity information at a certain timestep
 
@@ -56,6 +57,7 @@ inserts position and velocity information at a certain timestep
 - `x`, `y`, `z` (`float`): particle positions at timestep in Mpc/h
 - `vx`, `vy`, `vz` (`float`): particle velocities at timestep in kpc/s
 - `timestep` (`int`): timestep at which to input these positions and velocities
+- `parent_halo` (`int`, optional): the parent halo that the particle belongs to at this timestep (updates the `member_of` instance variable)
 
 #### outputs
 No return value, will update the `x`, `y`, `z`, `vx`, `vy`, `vz` instance variables appropriately

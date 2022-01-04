@@ -69,6 +69,17 @@ saves the halo and member particles in a directory for later use
 #### output:
 no return value, but will save the halo object in the given directory. If the halo has no particle information stored, the halo will just be stored under the `name` parameter. If there is particle informatin in the halo, the halo itself will be stored under the name `particle_dir+name`, while each member particle will be stored under the name `particle_dir+"p_[particle_num].npy", where `[particle_num]` is the number of the particle. e.g. the first particle will have the name `'p_00001.npy'`.
 
+### `load_halo(name, particle_directory= None)`
+
+loads a previously saved halo
+
+#### input:
+- `name` (`str`): the path of the halo to load. If the `particle_directory` argument is not `None`, the halo file should be under `particle_directory + name`, otherwise it should be under `name`
+- `particle_directory` (`str`, optional): the path of the particle directory. If this is left as `None`, particles will *not* be loaded into the halo.
+
+#### output: 
+returns an initialized `Halo` object. If the `particle_directory` is `None`, the halo will not have particles attached. If it is not `None`, the particles in the given directory will be loaded.
+
 ### `get_distances_from(x0, y0, z0)`
 
 gets the COM distances from a specific point throughout the evolution of the halo

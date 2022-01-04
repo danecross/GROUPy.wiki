@@ -44,6 +44,22 @@ table of halo information ordered by ID with the following header:
 
 `ID DescID Mvir Rvir X Y Z VX VY VZ `
 
+### `get_short_particle_table(file_paths, halo_num)`
+
+gets the particle table for just one halo at one timestep
+
+**arguments**
+- `file_paths` (`str` or `list` of `str`): path(s) to the particle files
+- `halo_num` (`int`): halo id that the output particles should belong to
+
+**outputs**
+
+table of particles that belong to the given halo at a given timestep with the following header
+
+Header: 
+```ID PHALO X Y Z VX VY VZ```
+where `PHALO` is ROCKSTAR's `external_haloid`
+
 ### `get_particle_mass(rs_path)`
 
 gets the particle mass from the RS output

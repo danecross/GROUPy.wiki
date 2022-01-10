@@ -81,4 +81,14 @@ gets the cosmological time (a) associated with the file.
 #### output
 `float` time a extracted from the rockstar file
 
+### `get_particle_bounds(rs_path)`
+
+get the particle bounds as described in the rockstar file
+
+#### arguments: 
+- `rs_path` (`str`): path to the rockstar file. It can be any file as long as it has the `#Bounds: ` line in it
+
+#### output
+
+two tuples, `lower_bound` and `upper_bound`, which are the two bounds in the rockstar file
 

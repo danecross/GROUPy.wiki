@@ -78,7 +78,7 @@ two tuples, `lower_bound` and `upper_bound`, which are the two bounds in the roc
 
 ### `harvest_particles_by_timestep(pfiles, timestep, num_timesteps, pdir)`
 
-takes particles from a ROCKSTAR particle file and creates a directory of particle files
+takes particles from a ROCKSTAR particle file and creates particle files in requested directory *at a certain timestep*
 
 #### arguments: 
 - `pfiles` (`str` or `list` of `str`): particle files to use for particle population for a single timestep
@@ -90,3 +90,16 @@ takes particles from a ROCKSTAR particle file and creates a directory of particl
 
 no return value, saves all particle files to the given pdir
 
+
+### `harvest_particles(pfiles, times_list, pdir)`
+
+takes particles from many ROCKSTAR files and adds the information to particle files that either do or do not exist
+
+#### arguments:
+`pfiles` (`str` or `list` of `str`): particle files to use for particle population
+`times_list` (`list` of `int`): a list of the timesteps in the simulation
+- `pdir` (`str`): the particle directory in which to save the particle files
+
+#### output:
+
+no return value, saves all particle files to the given pdir

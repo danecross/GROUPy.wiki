@@ -62,15 +62,15 @@ inserts position and velocity information at a certain timestep
 #### outputs
 No return value, will update the `x`, `y`, `z`, `vx`, `vy`, `vz` instance variables appropriately
 
-### `save(name="particle.npy")`
+### `save(pdir="./")`
 
 saves the particle to a file which can be later opened
 
 #### arguments
-- `name` (`str`): desired name of the output file
+- `pdir` (`str`, optional): desired output particle directory
 
 #### outputs
-saves a file of the desired name to the same directory that the script is in
+saves a file of the name "p_{p.id}.npy" to the input directory
 
 ### `load_particle(name)`
 

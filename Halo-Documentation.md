@@ -111,6 +111,14 @@ finds the most bound particle for a halo at a certain timestep
 #### output: 
 returns a `Particle` object which is the most bound particle in the Halo at that timestep. 
 
+# Particle Population Functions
+there are two ways to populate particles. The first method is best if you're not saving halos to the disk or are only analyzing one halo. The second is better for large-scale analyses, e.g. if you're doing statistics on a bunch of halos that may share particles.  
+
+(1) Populate Halos directly from a ROCKSTAR *.particle file
+(2) Populate Halos from an external list of saved Particle (.npy) files
+
+[I wrote a page on use cases for both](coming soon), but the functions associated with (1) are `populate_particle_list` and `populate_full_particles`, while the functions associated with (2) are `load_particle` used in tandem with `harvest_particles` from the `Harvest` library. 
+
 ### `populate_particle_list(particle_file, timestep=None)`
 
 populates `particle_list` from a particle file. 
@@ -134,6 +142,20 @@ populates `particle_list` for all time steps.
 
 #### output:
 no return value, populates the `particle_list` in all of the time steps
+
+### `load_particle(pid, pdir)`
+
+loads a particle from an externally saved Particle file with the given pID. 
+
+#### arguments:
+- `pid` (`int`): id of the particle to load into the halo. Must exist in the pdir
+-`pdir` (`str`): path to the directory where the particles are stored
+
+#### output:
+no return value, alters the halo object's self.particle_list to include the `Particle` object. 
+
+
+## Operations on Particles Once they've been loaded
 
 ### `rank_particle_boundedness(timestep)`
 

@@ -76,7 +76,7 @@ get the particle bounds as described in the rockstar file
 
 two tuples, `lower_bound` and `upper_bound`, which are the two bounds in the rockstar file
 
-### `harvest_particles(pfiles, timestep, num_timesteps, pdir)`
+### `harvest_particles_by_timestep(pfiles, timestep, num_timesteps, pdir)`
 
 takes particles from a ROCKSTAR particle file and creates a directory of particle files
 

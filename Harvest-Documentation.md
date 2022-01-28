@@ -76,3 +76,17 @@ get the particle bounds as described in the rockstar file
 
 two tuples, `lower_bound` and `upper_bound`, which are the two bounds in the rockstar file
 
+### `harvest_particles(pfiles, timestep, num_timesteps, pdir)`
+
+takes particles from a ROCKSTAR particle file and creates a directory of particle files
+
+#### arguments: 
+- `pfiles` (`str` or `list` of `str`): particle files to use for particle population for a single timestep
+- `timestep` (`int`): timestep at which you're inserting the particle information
+- `num_timesteps` (`int`): total number of timesteps within which the particles exist
+- `pdir` (`str`): the particle directory in which to save the particle files
+
+#### output:
+
+no return value, saves all particle files to the given pdir
+

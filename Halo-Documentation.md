@@ -58,9 +58,9 @@ fully initialized and populated `Halo` object with particle functionality
 
 ## Public Functions
 
-### `save(name="halo.npy", particle_dir=None)`
+### `save(name="halo.npy")`
 
-saves the halo and member particles in a directory for later use
+saves the halo for later use
 
 #### arguments: 
 - `name` (optional): the name of the output file (`str`, `default='halo.py'`)
@@ -111,37 +111,7 @@ finds the most bound particle for a halo at a certain timestep
 #### output: 
 returns a `Particle` object which is the most bound particle in the Halo at that timestep. 
 
-# Particle Population Functions
-there are two ways to populate particles. The first method is best if you're not saving halos to the disk or are only analyzing one halo. The second is better for large-scale analyses, e.g. if you're doing statistics on a bunch of halos that may share particles.  
-
-(1) Populate Halos directly from a ROCKSTAR *.particle file
-(2) Populate Halos from an external list of saved Particle (.npy) files
-
-[I wrote a page on use cases for both](coming soon), but the functions associated with (1) are `populate_particle_list` and `populate_full_particles`, while the functions associated with (2) are `load_particle` used in tandem with `harvest_particles` from the `Harvest` library. 
-
-### `populate_particle_list(particle_file, timestep=None)`
-
-populates `particle_list` from a particle file. 
-
-#### arguments:
-- `particle_file` (`str`): the path to the particle file
-- `timestep` (`int`, optional): integer index of the `times_list` that you want loaded into the particle list. If left as None, function will find the timestep based on rockstar output (takes extra time).
-
-#### output:
-no return value, populates the `particle_list` in the appropriate time step
-
-### `populate_full_particles(particles_list, find_all_files=True)`
-
-populates `particle_list` for all time steps.
-
-#### arguments:
-- `particles_list` (`list` of `str`): time-ordered list of the `*.particle` file bases* from ROCKSTAR
-- `find_all_files` (`bool`, optional): if True, will find the particle files using the rockstar output defaults. `particles_list` must follow the note below
-
-> ***NOTE ON THE .PARTICLE FILE BASES:**  in order to harvest the particle information properly, only input the base of the particle file names, not all of the files. e.g. if the particle files look like `path/to/halos_snapshot_0.hdf5.0.particles`, just input `path/to/halos_snapshot_0.hdf5`, and the code will add the `[num].particles` automatically.
-
-#### output:
-no return value, populates the `particle_list` in all of the time steps
+# Particle Population Function
 
 ### `load_particle(pid, pdir)`
 

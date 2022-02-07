@@ -5,6 +5,8 @@ This is a library which attempts to make it easier to harvest and use data from 
 - Given all of the halo outfiles, creates an easy-to-keep-track-of halo object that has the position, velocity, mass, etc. evolutions
 - Finds the most bound particle in each halo. Note that in order to use this functionality, use the 'FULL_PARTICLE_CHUNKS' functionality when you run rockstar.
 
+Questions? email me: dane.cross2016 at gmail dot com
+
 ### Prerequisites
 - Numpy
 - astropy

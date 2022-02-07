@@ -25,3 +25,4 @@ This is a library which attempts to make it easier to harvest and use data from 
 - [How to Get and Plot Data: No Particles](https://github.com/danecross/GROUPy/wiki/How-to-Get-and-Plot-Data:-No-Particles)
 - [How to Get and Plot Data with Particles](https://github.com/danecross/GROUPy/wiki/How-to-Get-and-Plot-Data-with-Particles)
 - [How to Get the Most Bound Particle](https://github.com/danecross/GROUPy/wiki/Example:-Getting-the-Most-Bound-Particle)
+- [How to Save and Load Halos/Particles](https://github.com/danecross/GROUPy/wiki/Saving-and-Loading-Particles)

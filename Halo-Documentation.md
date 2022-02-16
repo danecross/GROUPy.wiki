@@ -18,13 +18,17 @@ This is a class that saves the mass, radius, coordinate, and velocity evolution 
 - `times_list` (`list` of `float`): list of the a = 1/(1+z) time for each time step
 - `tag_idx` (`int`): index which corresponds to the tagging time in the `times_list`
 
+**if `is_consistent` is enabled**
+- `PIDs` (`list` of `int`): a list of the nearest parent IDs from the consistent-trees catalog
+- `UPIDs` (`list` of `int`): a list of the largest parent IDs from the consistent-trees catalog
+
 
 ## Constructors
 ### `Halo()`
 
 initializes an empty Halo object. 
 
-### `Halo(first_id, files, times_list, first_timestep=0, verbose=False)`
+### `Halo(first_id, files, times_list, first_timestep=0, verbose=False, is_consistent=False)`
 
 Initializes a Halo object and populates the instance with information from ROCKSTAR outputs
 
@@ -34,11 +38,12 @@ Initializes a Halo object and populates the instance with information from ROCKS
 - `times_list`: list that maps indices to times in a = 1/(1+z)
 - `first_timestep` (optional): the index of the file in which the `first_id` halo is located. (`int`, `default=0`)
 - `verbose` (optional): set the verbosity of the output (`bool`, `default=False`)
+- `is_consistent` (optional): `True` if the source catalog is from the consistent trees output, specifically the `really_consistent_*.list` files. Enables PID and UPID instance variables.
 
 #### output: 
 fully initialized and populated `Halo` object with no particle functionality
 
-### `Halo(first_id, halo_files, times_list, particle_files, first_timestep=0, verbose=False)`
+### `Halo(first_id, halo_files, times_list, particle_files, first_timestep=0, verbose=False, is_consistent=False)`
 
 Initializes a Halo object and populates the instance with information from both the ROCKSTAR halo outputs _and_ the ROCKSTAR particle outputs. 
 
@@ -49,6 +54,7 @@ Initializes a Halo object and populates the instance with information from both 
 - `particle_files`:  time-ordered list of the `*.particle` file bases* from ROCKSTAR (`list`, `numpy.ndarray`)
 - `first_timestep` (optional): the index of the file in which the `first_id` halo is located. (`int`, `default=0`)
 - `verbose` (optional): set the verbosity of the output (`bool`, `default=False`)
+- `is_consistent` (optional): `True` if the source catalog is from the consistent trees output, specifically the `really_consistent_*.list` files. Enables PID and UPID instance variables.
 
 > ***NOTE ON THE .PARTICLE FILE BASES:**  in order to harvest the particle information properly, only input the base of the particle file names, not all of the files. e.g. if the particle files look like `path/to/halos_snapshot_0.hdf5.0.particles`, just input `path/to/halos_snapshot_0.hdf5`, and the code will add the `[num].particles` automatically.
 
@@ -111,6 +117,40 @@ finds the most bound particle for a halo at a certain timestep
 #### output: 
 returns a `Particle` object which is the most bound particle in the Halo at that timestep. 
 
+### `get_halo_from_ID(ID, timestep, backtrack=True, is_consistent=False)`
+
+gets a sister halo from the same catalog. returned halo's `self.ID` is the ID from the tagging index of _this_ halo. 
+
+#### arguments:
+- `ID` (`int`): ID of the desired halo 
+- `timestep` (`int`): timestep where the desired halo has desired `ID`
+- `backtrack` (optional): option to backtrack the returned halo during its initialization
+- `is_consistent` (optional): option to harvest the consistent-trees data for the returned halo
+
+#### output
+the requested sister halo. The IDs of the sister halos come from the same tag_idx. The tag_idx is also the same across sister halos.
+
+### `get_nearest_parent()`
+
+returns the nearest parent halo of the current halo
+
+#### arguments:
+None
+
+#### output
+a Halo object filled with the information of the parent halo
+
+### `get_leargest_parent()`
+
+returns the largest (top node) parent halo of the current halo
+
+#### arguments:
+None
+
+#### output
+a Halo object filled with the information of the largest parent halo
+
+
 # Particle Population Function
 
 ### `load_particle(pid, pdir)`
@@ -145,7 +185,6 @@ rank = h.particle_list[4].bound_rank[0] # gets the 4th particle's bound rank at 
 print(rank)
 ```
 this should print the boundedness ranking of the 4th particle in the particle list
-
 
 ### `__str__()`
 converts the object into a string (e.g. used if you `print(h)` for a halo `h`)

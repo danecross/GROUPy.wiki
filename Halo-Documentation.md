@@ -38,7 +38,7 @@ Initializes a Halo object and populates the instance with information from ROCKS
 #### output: 
 fully initialized and populated `Halo` object with no particle functionality
 
-### `Halo(first_id, halo_files, times_list, particle_files, file_start=0, verbose=False)`
+### `Halo(first_id, halo_files, times_list, particle_files, first_timestep=0, verbose=False)`
 
 Initializes a Halo object and populates the instance with information from both the ROCKSTAR halo outputs _and_ the ROCKSTAR particle outputs. 
 

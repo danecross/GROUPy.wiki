@@ -21,6 +21,7 @@ This is a class that saves the mass, radius, coordinate, and velocity evolution 
 **if `is_consistent` is enabled**
 - `PIDs` (`list` of `int`): a list of the nearest parent IDs from the consistent-trees catalog
 - `UPIDs` (`list` of `int`): a list of the largest parent IDs from the consistent-trees catalog
+- `OIDs` (`list` of `int`): a list of the IDs from the original (ROCKSTAR) files
 
 
 ## Constructors

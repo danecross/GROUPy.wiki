@@ -24,7 +24,7 @@ This is a class that saves the mass, radius, coordinate, and velocity evolution 
 
 initializes an empty Halo object. 
 
-### `Halo(first_id, files, times_list, file_start=0, verbose=False)`
+### `Halo(first_id, files, times_list, first_timestep=0, verbose=False)`
 
 Initializes a Halo object and populates the instance with information from ROCKSTAR outputs
 
@@ -32,7 +32,7 @@ Initializes a Halo object and populates the instance with information from ROCKS
 - `first_id`: the id of the halo in the first rockstar file to be analyzed (`int`)
 - `files`:  time-ordered list of the `out_*.list` outputs from ROCKSTAR (`list`, `numpy.ndarray`)
 - `times_list`: list that maps indices to times in a = 1/(1+z)
-- `file_start` (optional): the index of the file in which the `first_id` halo is located. (`int`, `default=0`)
+- `first_timestep` (optional): the index of the file in which the `first_id` halo is located. (`int`, `default=0`)
 - `verbose` (optional): set the verbosity of the output (`bool`, `default=False`)
 
 #### output: 

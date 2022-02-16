@@ -8,7 +8,8 @@ This is a class that saves the mass, radius, coordinate, and velocity evolution 
 - `halo_files` (`list` of `str`): list of the paths to the halo outputs of rockstar (the `out_*.list` files)
 - `particle_files` (`list` of `str`): list of the paths to the particle outputs of rockstar (the `*.particles` files)
 - `mbps` (`list` of `Particle`): list of the most bound particle (MBP) at each time step (starts empty, once you calculate the MBP at a time step, the list populates)
-- `particle_list` (`list` of `Particle`): list of the member particles of the halo. Populated when `populate_particle_list` is called on a time step
+- `particle_IDs` (`list` of `int`): list of the IDs of the member particles of the halo (not ordered)
+- `particle_list` (`list` of `Particle`): list of the member particles of the halo. Populated when `populate_particle_list` is called on a time step, or particle_IDs is populated on call of `load_halo`
 - `ID` (`int`): the ID of the halo, assigned by the ID from the ROCKSTAR file at its tagging time
 - `ids` (`list` of `int`): list of all IDs assigned to the halo in each time step
 - `mass` (`list` of `float`): halo mass as a function of time, in units of Msun/h

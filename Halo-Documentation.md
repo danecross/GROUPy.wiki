@@ -47,7 +47,7 @@ Initializes a Halo object and populates the instance with information from both 
 - `halo_files`:  time-ordered list of the `out_*.list` outputs from ROCKSTAR (`list`, `numpy.ndarray`)
 - `times_list`: list that maps indices to times in a = 1/(1+z)
 - `particle_files`:  time-ordered list of the `*.particle` file bases* from ROCKSTAR (`list`, `numpy.ndarray`)
-- `file_start` (optional): the index of the file in which the `first_id` halo is located. (`int`, `default=0`)
+- `first_timestep` (optional): the index of the file in which the `first_id` halo is located. (`int`, `default=0`)
 - `verbose` (optional): set the verbosity of the output (`bool`, `default=False`)
 
 > ***NOTE ON THE .PARTICLE FILE BASES:**  in order to harvest the particle information properly, only input the base of the particle file names, not all of the files. e.g. if the particle files look like `path/to/halos_snapshot_0.hdf5.0.particles`, just input `path/to/halos_snapshot_0.hdf5`, and the code will add the `[num].particles` automatically.

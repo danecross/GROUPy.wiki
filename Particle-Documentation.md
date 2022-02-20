@@ -25,7 +25,7 @@ None
 #### output: 
 a new, empty particle object
 
-### `Particle(xi, yi, zi, vxi, vyi, vzi, this_index = i, num_timesteps = 1, mass = -inf)`
+### `Particle(xi, yi, zi, vxi, vyi, vzi, this_index = i, num_timesteps = 1, mass = -inf, id=-1)`
 
 Full Constructor for a Particle. 
 
@@ -34,6 +34,7 @@ Full Constructor for a Particle.
 - `this_index` (`int`, optional): time index for which the position and velocities occur
 - `num_timesteps` (`int`, optional): number of timesteps available for the particle
 - `mass` (`float`,optional): mass of the particle. If you want to calculate the energy of the particle, this must be set
+- `id` ( `int`, optional): id of the particle, defaults to -1
 
 #### outputs
 Fully initialized particle object.
